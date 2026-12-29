@@ -1,0 +1,27 @@
+{
+  "title": "Private Sources and Cyclic Constructions for Parallel Queries below Capacity",
+  "creators": [
+    {
+      "name": "Li, Hualei",
+      "given_name": "Hualei",
+      "family_name": "Li",
+      "type": "personal"
+    }
+  ],
+  "description": "We minimize the sum of the numbers of essential source variables in q simultaneous Boolean queries. Success requires a common completion with a bound on the number of distinct supports used in any one step. For sources affecting just one answer, we determine the maximum input size compatible with a prescribed number of full private blocks and the minimum cost at that size. At support budget two, write g = 2^q − 1 − d for the number of sources. A quotient-space argument gives the lower bound (q − 1)g − q(d − 1) for q ≥ 3 and 0 ≤ d ≤ 2^(q − 3). A cyclic construction attains it for every fixed positive d and all sufficiently large q. Together with four finite certificates it gives the exact minimum (q − 1)g for d = 1 and all q ≥ 2. For six queries and 61 sources the minimum lies between 299 and 300 inclusive.",
+  "version": "1.0.0",
+  "keywords": [
+    "Boolean queries",
+    "private inputs",
+    "dependency sets",
+    "binary decision diagrams",
+    "extremal constructions"
+  ],
+  "resource_type": "Publication",
+  "publication_type": "Preprint",
+  "language": "English",
+  "publication_date": null,
+  "license": null,
+  "doi": null,
+  "related_repository": "https://github.com/xiaoyu26-cyber/near-capacity-queries"
+}

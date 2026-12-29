@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and specify the version of the verification materials."
+type: software
+title: "Private Sources and Cyclic Constructions for Parallel Queries below Capacity — verification materials"
+version: "1.0.0"
+repository-code: "https://github.com/xiaoyu26-cyber/near-capacity-queries"
+authors:
+  - family-names: Li
+    given-names: Hualei
+preferred-citation:
+  type: unpublished
+  title: "Private Sources and Cyclic Constructions for Parallel Queries below Capacity"
+  authors:
+    - family-names: Li
+      given-names: Hualei
+  year: 2026
+  url: "https://github.com/xiaoyu26-cyber/near-capacity-queries/blob/main/paper/main.pdf"
+  notes: "Structure First B.4, preprint v1.0.0."

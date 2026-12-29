@@ -1,0 +1,26 @@
+Checking the graph inequality on all tournaments of orders 3 to 6
+  q=3 orientations=8 best without full outdegree=6
+  q=4 orientations=64 best without full outdegree=13
+  q=5 orientations=1024 best without full outdegree=27
+  q=6 orientations=32768 best without full outdegree=55
+Checking disjoint labels at the stated maximum for k=5,...,16
+Verifying exact Boolean functions and their witnesses
+  matrix reconstruction 8556 x 744 per question
+  q=6 d=1 g=62 terms=31/41 dependencies=[31, 46, 54, 58, 60, 61] C=310
+  64 nonempty labels, exact BDD volume=2^62, rank=62, direct checks=2955
+  q=7 d=1 g=126 terms=63/78 dependencies=[63, 94, 110, 118, 122, 124, 125] C=756
+  128 nonempty labels, exact BDD volume=2^126, rank=126, direct checks=1128
+  matrix reconstruction 33000 x 1500 per question
+  q=7 d=2 g=125 terms=62/92 dependencies=[62, 92, 108, 116, 120, 122, 123] C=743
+  128 nonempty labels, exact BDD volume=2^125, rank=125, direct checks=8877
+  q=8 d=1 g=254 terms=127/148 dependencies=[127, 190, 222, 238, 246, 250, 252, 253] C=1778
+  256 nonempty labels, exact BDD volume=2^254, rank=254, direct checks=1256
+  q=8 d=2 g=253 terms=126/168 dependencies=[126, 188, 220, 236, 244, 248, 250, 251] C=1763
+  256 nonempty labels, exact BDD volume=2^253, rank=253, direct checks=1255
+  q=8 d=3 g=252 terms=125/188 dependencies=[125, 186, 218, 234, 242, 246, 248, 249] C=1748
+  256 nonempty labels, exact BDD volume=2^252, rank=252, direct checks=1254
+  q=8 d=4 g=251 terms=124/208 dependencies=[124, 184, 216, 232, 240, 244, 246, 247] C=1733
+  256 nonempty labels, exact BDD volume=2^251, rank=251, direct checks=1253
+  q=9 d=4 g=507 terms=252/364 dependencies=[252, 376, 440, 472, 488, 496, 500, 502, 503] C=4029
+  512 nonempty labels, exact BDD volume=2^507, rank=507, direct checks=1509
+PASS

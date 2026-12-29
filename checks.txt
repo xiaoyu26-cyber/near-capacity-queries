@@ -1,0 +1,20 @@
+B4_14/verify.py matches results.txt
+B4_15/verify.py matches results.txt
+B4_15/audit5.py matches audit5.txt
+B4_16/verify.py matches results.txt
+B4_16/mixed.py matches mixed-results.txt
+q6-d1.json regenerated and matched
+q6-d2.json regenerated and matched
+g=2, 4 terminal cubes, volume=4, terms=[1, 1], supports=[1, 1], cost=2
+g=6, 18 terminal cubes, volume=64, terms=[3, 4, 4], supports=[3, 4, 5], cost=12
+g=14, 91 terminal cubes, volume=16384, terms=[7, 9, 11, 14], supports=[7, 10, 12, 13], cost=42
+g=30, 641 terminal cubes, volume=1073741824, terms=[15, 18, 21, 27, 27], supports=[15, 22, 26, 28, 29], cost=120
+g=62, 268 terminal cubes, volume=4611686018427387904, terms=[31, 41, 41, 41, 41, 41], supports=[31, 46, 54, 58, 60, 61], cost=310
+g=61, 1813 terminal cubes, volume=2305843009213693952, terms=[30, 35, 42, 54, 55, 48], supports=[30, 44, 52, 56, 58, 60], cost=300
+g, K, accepted, minimum by exact full-block count: 2 2 24 {0: 4, 1: 3, 2: 2}
+g, K, accepted, minimum by exact full-block count: 3 2 720 {0: 6, 1: 5}
+g, K, accepted, minimum by exact full-block count: 3 3 1992 {0: 4, 1: 3}
+g, K, accepted, minimum by exact full-block count: 3 6 2184 {0: 4, 1: 3}
+Label image tests passed for 6 <= k <= 1024.
+Mixed core and defaults passed all 16384 representative cases.
+Below capacity checks PASS. The 61-source optimum is unresolved.

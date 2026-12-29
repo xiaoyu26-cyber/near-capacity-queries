@@ -1,0 +1,7 @@
+Exhaustive source inputs per constructed plan: 135 plans, 756428 inputs in total
+Literal matrix tests: 8 plans, 1600 answer bits
+Forced-set cases: 1055
+Five questions: 31 sources, [16, 24, 28, 30, 31] cost 129 private 1
+Five questions: 30 sources, [15, 23, 27, 29, 30] cost 124 private 1
+Five questions: 30 sources, [16, 24, 28, 29, 29] cost 126 private 2
+PASS

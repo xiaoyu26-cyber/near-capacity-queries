@@ -1,0 +1,48 @@
+q=2 tournaments=2 max_ignored_bound=2
+q=2 saved=0 g=2  D=[1, 2]  C=3
+  cells=4 volume=4 matrix=(36, 24) terms=[1, 2]
+  relation=[] cuts=[0, 0] private=1
+q=2 saved=1 g=2  D=[1, 1]  C=2
+  cells=4 volume=4 matrix=(36, 24) terms=[1, 1]
+  relation=[2, 3] cuts=[0, 1] private=2
+q=3 tournaments=8 max_ignored_bound=6
+q=3 saved=0 g=6  D=[3, 5, 6]  C=14
+  cells=16 volume=64 matrix=(156, 72) terms=[3, 4, 4]
+  relation=[] cuts=[0, 0, 0] private=1
+q=3 saved=1 g=6  D=[3, 4, 6]  C=13
+  cells=24 volume=64 matrix=(156, 72) terms=[3, 3, 4]
+  relation=[4, 5] cuts=[0, 1, 0] private=1
+q=3 saved=2 g=6  D=[3, 4, 5]  C=12
+  cells=32 volume=64 matrix=(156, 72) terms=[3, 4, 4]
+  relation=[5, 6] cuts=[0, 1, 1] private=1
+q=4 tournaments=64 max_ignored_bound=14
+q=4 saved=0 g=14  D=[7, 11, 13, 14]  C=45
+  cells=64 volume=16384 matrix=(588, 168) terms=[7, 8, 8, 8]
+  relation=[] cuts=[0, 0, 0, 0] private=1
+q=4 saved=1 g=14  D=[7, 10, 13, 14]  C=44
+  cells=112 volume=16384 matrix=(588, 168) terms=[7, 7, 8, 8]
+  relation=[8, 9] cuts=[0, 1, 0, 0] private=1
+q=4 saved=2 g=14  D=[7, 10, 12, 14]  C=43
+  cells=320 volume=16384 matrix=(588, 168) terms=[7, 8, 8, 8]
+  relation=[9, 10] cuts=[0, 1, 1, 0] private=1
+q=4 saved=3 g=14  D=[7, 10, 12, 13]  C=42
+  cells=1024 volume=16384 matrix=(588, 168) terms=[7, 9, 11, 14]
+  relation=[8, 10, 13, 15] cuts=[0, 1, 1, 1] private=1
+q=5 tournaments=1024 max_ignored_bound=30
+q=5 saved=0 g=30  D=[15, 23, 27, 29, 30]  C=124
+  cells=256 volume=1073741824 matrix=(2220, 360) terms=[15, 16, 16, 16, 16]
+  relation=[] cuts=[0, 0, 0, 0, 0] private=1
+q=5 saved=1 g=30  D=[15, 22, 27, 29, 30]  C=123
+  cells=480 volume=1073741824 matrix=(2220, 360) terms=[15, 15, 16, 16, 16]
+  relation=[16, 17] cuts=[0, 1, 0, 0, 0] private=1
+q=5 saved=2 g=30  D=[15, 22, 26, 29, 30]  C=122
+  cells=1664 volume=1073741824 matrix=(2220, 360) terms=[15, 16, 16, 16, 16]
+  relation=[17, 18] cuts=[0, 1, 1, 0, 0] private=1
+q=5 saved=3 g=30  D=[15, 22, 26, 28, 30]  C=121
+  cells=10240 volume=1073741824 matrix=(2220, 360) terms=[15, 13, 17, 26, 16]
+  relation=[16, 18, 21, 23] cuts=[0, 1, 1, 1, 0] private=1
+q=5 saved=4 g=30  D=[15, 22, 26, 28, 29]  C=120
+  cells=57344 volume=1073741824 matrix=(2220, 360) terms=[15, 18, 21, 27, 27]
+  relation=[16, 19, 28, 30, 31] cuts=[0, 1, 1, 1, 1] private=1
+q=6 lift check (matrix and dependencies only) [31, 46, 54, 58, 60, 62] 311
+PASS

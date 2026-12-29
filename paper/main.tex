@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfauthor={Hualei Li}]{hyperref}
+\hypersetup{pdfsubject={Mathematics preprint, version 1.0.0},
+pdfkeywords={Boolean queries, private inputs, dependency sets, binary decision diagrams, extremal constructions}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{supp}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diff}{\mathbin{\triangle}}
+\author{Hualei Li}
+\date{\small Preprint \enspace v1.0.0}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\allowdisplaybreaks[2]
+\title{Private Sources and Cyclic Constructions\\for Parallel Queries below Capacity}
+\hypersetup{pdftitle={Private Sources and Cyclic Constructions for Parallel Queries below Capacity}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We minimize the sum of the numbers of essential source variables in
+$q$ simultaneous Boolean queries. Success requires a common completion
+with a bound on the number of distinct supports used in any one step.
+For sources affecting just one answer, we determine the maximum input size
+compatible with a prescribed number of full private blocks and the minimum
+cost at that size. At support budget two, write $g=2^q-1-d$ for the number
+of sources. A quotient-space argument gives the lower bound
+$(q-1)g-q(d-1)$ for $q\ge3$ and $0\le d\le2^{q-3}$. A cyclic construction
+attains it for every fixed positive $d$ and all sufficiently large $q$.
+Together with four finite certificates it gives the exact minimum
+$(q-1)g$ for $d=1$ and all $q\ge2$. For six queries and 61 sources the
+minimum lies between 299 and 300 inclusive.
+\end{abstract}
+\noindent\textbf{Keywords.} Boolean queries, private inputs, dependency sets, binary decision diagrams, extremal constructions.
+
+\section{Introduction}
+How does the minimum total input dependence change when the number of
+sources falls just below the capacity of a fixed number of questions?
+The answer depends on what can be certified by a transcript. In the
+model studied here, one can sometimes certify that exactly one of two
+sources is a hit without identifying which one.
+
+With five simultaneous questions, 30 sources and support budget two, the following three optimization problems have different answers. Each row lists the number of inputs affecting each answer in one minimizing scheme.
+\begin{center}
+\begin{tabular}{@{}lcr@{}}
+\toprule
+Constraint & Dependencies in increasing order & Total\\
+\midrule
+Two private sources & $16,24,28,29,29$ &126\\
+Nested dependency sets & $15,23,27,29,30$ &124\\
+Unrestricted & $15,22,26,28,29$ &120\\
+\bottomrule
+\end{tabular}
+\end{center}
+A private source makes only one contribution to the sum, but allocating as many such sources as possible can increase the dependence on all other sources. The last row improves even on
+the best scheme that always names a specific hit when one exists.
+
+\paragraph{Related work.}
+Gerbner and Vizer~\cite{gv} study a search problem with group tests and
+a bound on the number of rounds. Assadi, Chakrabarty and Khanna~\cite{ack}
+study single element recovery with linear and OR queries. Their query
+models and objectives differ from our sum of essential-variable counts
+at the minimum transcript length. We allow arbitrary
+Boolean tests and check feasibility on every transcript. Our companion
+paper \emph{Input Dependence and Stability of Optimal Parallel Queries
+under a Bounded-Support Criterion} treats full capacity.
+We give the model and all needed arguments here. We make no claim of
+historical priority.
+
+\paragraph{Results.}
+Section~\ref{sec:private} determines the cost of reserving full private
+blocks at their capacity boundary and gives the optimum for nested
+dependency sets. Section~\ref{sec:bound} proves a general lower bound near
+capacity and treats the specific-hit restriction. Section~\ref{sec:cycle}
+constructs cyclic schemes. Section~\ref{sec:finite} supplies the finite
+part of the one-deficit theorem and distinguishes two six-query regimes.
+
+\section{The query model and a linear reduction}\label{sec:model}
+Write $[g]=\{1,\ldots,g\}$. An input consists of a hit vector $x\in\F^g$ and a receiver string $z\in\F^{2g}$. Every pair is allowed. Each query returns one deterministic bit without error. For simultaneous queries the entire list is fixed before the answers are observed. There is no other observation. Fix $2\le K\le 2^g-1$ and put
+\[
+r=\lfloor\log_2(K+1)\rfloor,\qquad r(2^{q-1}-1)<g\le r(2^q-1),\qquad q\ge2.
+\]
+A nonempty leaf $H$ (the inputs giving one complete transcript) is acceptable if at least one of the following holds:
+\begin{enumerate}
+\item the receiver string is constant on $H$,
+\item $|H|\le K$,
+\item $x=0$ throughout $H$,
+\item there is a set $T\subseteq [g]$ such that $P=\{x|_T:(x,z)\in H\}$ satisfies $0\notin P$ and $|P|\le K$.
+\end{enumerate}
+Call $T$ in the last condition a \emph{witness}. For instance, a class on which $(x_1,x_3)$ ranges over $01,10$ has a witness for $K=2$, even if no particular bit is always one. Appendix~\ref{app:model} derives these rules from a common completion problem and realizes the queries used below as matrix tests.
+
+For a full-domain question $f_i$, its dependency set $D_i$ consists of those sources whose single flip can change the answer, for some fixed settings of the other sources and receivers. Write
+\[
+ S_i=[g]\setminus D_i,\quad s_i=|S_i|,\qquad C=\sum_{i=1}^q|D_i|=qg-\sum_{i=1}^q s_i.
+\]
+A source essential to three answers costs three units. Thus syntactic
+occurrences in a formula do not determine its cost. The minimum $C_{\min}$
+is over all successful simultaneous schemes with the given $q,g,K$. Receiver coordinates are free. We count neither circuit size nor the time needed to evaluate a query.
+
+\begin{lemma}[Avoiding a leaf]\label{lem:avoid}
+For any successful scheme of at most $q$ bits there is a fixed receiver string such that, after flipping output bits to send $x=0$ to $0$, the following statements hold. Zero is the only input with zero transcript. There is an injective linear map
+\[
+ L:\F^g\longrightarrow E=\bigoplus_{c\in\F^q\setminus\{0\}}\F^r
+\]
+such that the transcript $G(y)$ at $y=Lx\ne0$ selects a nonzero block, i.e.\ $y_{G(y)}\ne0$. Here $G$ is defined on $\im L$ by the transcript of the unique preimage,
+with $G(0)=0$. Empty classes may be assigned zero blocks.
+\end{lemma}
+\begin{proof}
+The lemma also allows a binary decision tree of depth at most $q$.
+Pad shorter paths by constant bits. Leaves of the first two types meet at most $2^qK<2^{2g}$ receiver strings in total. Indeed, $2g\ge q+r+1$ since $2r(2^{q-1}-1)+2\ge q+r+1$ for $q=2$, and
+increasing $q$ increases the left side by at least two, and $K<2^{r+1}$. Fix a string outside this union. Only the third type can contain zero, and every other nonempty class has a witness.
+
+For each such class choose a linear subspace $B\le\F^T$ maximal under inclusion subject to $B\cap P=\varnothing$. Every nonzero coset meets $P$: otherwise its union with $B$ would be a larger admissible subspace over the binary field. Thus $2^{\codim B}-1\le K$. Pull back the quotient map by restriction to $T$ and pad its output to $r$ coordinates. This is the block for the class and is nonzero on it. Combining these linear maps defines $L$. The common kernel is trivial, since a nonzero input has to be in some nonzero class.
+\end{proof}
+
+If there are $m$ used nonzero codes on this slice then $g\le mr$.
+In particular, at least $\lceil g/r\rceil+1$ leaves are needed, so $q$ is minimal. To attain $q$, split the sources into $\lceil g/r\rceil$ groups of size at most $r$. Report the largest index of a hit group, with zero for no hit. The selected group gives at most $2^r-1$ nonzero patterns. Each output bit is a disjunction of at most $g$ conjunctions: a source hits and all groups of higher priority miss, with a term only when the group's code has that bit set. This construction uses a single batch.
+\section{Private sources and the cost of reserving them}\label{sec:private}
+All questions below are asked simultaneously. Put $P_i=D_i\setminus\bigcup_{j\ne i} D_j$. Each source affects at least one question, by flipping it from zero on the slice in Lemma~\ref{lem:avoid}. The $P_i$ are disjoint. If all sources outside $P_i$ are set to zero, all other bits are zero on that slice. Thus every nonzero assignment in this block has code equal to the $i$th unit vector. A witness must contain all of $P_i$, by the singleton hits, and $2^{|P_i|}-1\le K$. Call the block full if $|P_i|=r$.
+
+\begin{theorem}[Private blocks]\label{th:private}
+In the parameter range of Section~\ref{sec:model}, at least $p$ full private blocks, $1\le p\le q$, can be realized exactly when
+\[
+ pr\le g\le r(2^q-2^p+p).
+\]
+At the upper endpoint, when it lies in that parameter range, the minimum total cost subject to this requirement is
+\[
+ C^{(p)}_{\min}=r\big((q-1)2^q-(p-1)2^p+p\big).
+\]
+\end{theorem}
+\begin{proof}
+Select $p$ full private blocks and number them first. On the fixed receiver slice the answer takes the form
+\[
+ (f_1(x_1,y),\ldots,f_p(x_p,y),B(y)),
+\]
+where $x_i$ is the input of private block $i$ and $y$ consists of the $n=g-pr$ external sources. At $y=0$ the $f_i$ are the block ORs and $B(0)=0$.
+
+\emph{Exclusion.} We claim $B(y)=0$ forces $y=0$. Suppose otherwise and let $I$ be the set of private bits forced to one at this $y$ for every value of their own block. Fix the other blocks to make their bits zero. This is simultaneous by privacy. We have $I\ne\varnothing$, since the zero code is reserved for zero. The resulting class permits every assignment to the blocks in $I$. At $y=0$ the same code occurs when precisely those blocks are nonzero.
+
+Any witness for this code contains an entire block in $I$. Otherwise each such block could hit outside the witness at $y=0$. The inputs at $y=0$ give at least $2^r-1$ patterns vanishing outside those blocks. The fixed nonzero $y$ gives at least $2^r$ patterns, each having the same nonzero part outside those blocks: set the blocks in $I$ to zero to see that this part cannot vanish. These families are disjoint, giving $2^{r+1}-1>K$ patterns, a contradiction.
+
+\emph{Counting and realization.} Set the private inputs to zero. The $2^q-2^p$ codes with nonzero suffix must accommodate all nonzero external inputs. If all blocks for those codes vanish on a given external input, no such
+code can be selected. The kernel argument of Lemma~\ref{lem:avoid} gives $n\le r(2^q-2^p)$. Conversely assign at most $r$ external sources to each of these codes, allowing empty groups. Return the first hit external group in a fixed order. If all miss, report the $p$ private ORs followed by zeros. Each nonzero answer certifies a hit group, and each private input affects only its own answer. Each bit needs at most one term per source, using priority for external hits and requiring all external misses for private hits.
+
+\emph{Boundary cost.} Suppose $n=r(2^q-2^p)$. The case $p=q$ has $n=0$ and cost $pr$, and within our
+minimum-length range can occur only for $q=2$. Otherwise use the blocks of Lemma~\ref{lem:avoid} for the external codes alone on the whole slice. Write the corresponding map as $Rx+Sy$. On $x=0$, $S$ is injective and square. At $y=S^{-1}Rx$ no external code is available, so exclusion forces $y=0$ for every $x$. Thus $R=0$. In coordinates $v=Sy$ any nonzero $v$ must select a nonzero external block for every private assignment.
+
+Each private question reads every external source. Otherwise the image $u\ne0$ of an ignored axis would preserve the bit under translation. Split $u=u_0+u_1$ by this bit in the external code. If both parts are nonzero they force different values at the same private setting. If only one is nonzero, its bit is fixed while at zero the private block can force the opposite value. Either way invariance fails.
+
+For the $b=q-p$ suffix bits combine blocks with the same suffix, of dimension $M=r2^p$ per nonzero suffix. Each ignored subspace is spanned by the transformed ignored external axes. For a vector $u$ in the ignored subspace for suffix bit $i$, split
+$u=u_0+u_1$ according to that bit. If $u_1\ne0$, the bit is one at
+$u_1$ and zero at $u_0$ (also when $u_0=0$), contradicting invariance.
+Thus all components of $u$ on the one side vanish. Draw an edge $i\to j$ if the $i$th subspace can return a one at $j$. Opposite witnesses would force both ones on their sum, which has no such block. For out-degree $t_i$ projection to the $2^{t_i}-1$ nonzero suffixes supported on the out-neighbors is injective, since a kernel vector cannot select a block. Each vertex together with an arbitrary subset of its out-neighbors gives a distinct nonempty subset. Thus $\sum_i2^{t_i}\le2^b-1$. The $i$th subspace therefore has dimension at most
+$M(2^{t_i}-1)$, equal to an upper bound on the number of external
+sources it ignores because $S$ is invertible. Subtracting these bounds
+from $bn=bM(2^b-1)$, the suffix costs at least $M((b-1)2^b+1)$.
+
+Order the earlier construction by decreasing suffix, breaking ties arbitrarily. A suffix bit of weight $2^j$ depends on at most $M(2^b-2^j)$ sources. Adding the private costs gives $p(n+r)+M((b-1)2^b+1)$, which simplifies to the formula.
+\end{proof}
+
+\begin{prop}[Nested comparison]\label{prop:chain}
+Under $D_1\subseteq\cdots\subseteq D_q$ the minimum is
+$C_{\rm chain}=qg-r(2^q-1-q)$.
+\end{prop}
+\begin{proof}
+Fix $D_i$ to zero on the receiver slice. The first $i$ answers are fixed, so at most $2^{q-i}-1$ nonzero codes remain. Lemma~\ref{lem:avoid} gives $g-|D_i|\le r(2^{q-i}-1)$. Fill groups in increasing index order starting at one, all full except possibly the last, and report the greatest hit index. The bit of weight $2^j$ ignores exactly the groups numbered below $2^j$.
+They are all full since the largest group index is at least $2^{q-1}$. A source in a higher group can flip the bit either alone or with a hit in group $2^j$. Summation gives equality.
+\end{proof}
+For $r=1$ every private block is full if nonempty. For $r>1$ the theorem counts full blocks only. At $q=5$, $g=30$, $K=2$, two private sources are possible, three are excluded, and the first two rows of the introductory table follow.
+
+\section{A lower bound for small deficits}\label{sec:bound}
+Henceforth $K=2$, $r=1$, $k=q-1$, $N=2^k$, $g=2N-1-d$ with $0\le d<N$. Set $C_0=qg-(2^q-1-q)$. On the fixed slice of Lemma~\ref{lem:avoid}, a nonzero code can be certified by one coordinate or the XOR of two coordinates being one. Indeed a common hit suffices. Otherwise the two nonzero patterns have disjoint supports, and choosing one coordinate from each works. Conversely either certificate is sufficient. We may use these linear forms for $L$, with zero for unused labels.
+
+\begin{theorem}[Cost at small deficits]\label{th:lower}
+If $q\ge3$ and $0\le d\le2^{q-3}$ then
+\[
+ \boxed{C\ge C_0-(q-1)d=(q-1)g-q(d-1).}
+\]
+If $d<2^{q-3}$ and equality holds, the sorted row costs are
+\[
+ N-d,\qquad g-d+1-2^{k-1-h}\quad(0\le h<k).
+\]
+\end{theorem}
+\begin{proof}
+Let $V=\im L$, $\pi:E\to E/V$. The quotient has dimension $d$. Split $E$ into coordinate spaces $E_{i0},E_{i1}$ by bit $i$ of the labels and put
+\[
+ b_i=\dim(\pi(E_{i0})\cap\pi(E_{i1})),\quad U_i=L(\F^{S_i}),\quad A_i=U_i\cap E_{i0}.
+\]
+Here $\F^{S_i}$ is embedded by zero extension. Translation by $U_i$ preserves bit $i$ on $V$. For $u=u_0+u_1\in U_i$, the map $u\mapsto\pi(u_0)=\pi(u_1)$ has kernel $A_i$. Indeed in the kernel both parts lie in $V$, and if $u_1\ne0$ the two parts give different outputs at bit $i$ although their difference is $u$. Further, no nonzero vector in $U_i$ lies wholly on the one side, by comparison with zero. Thus projection of $U_i$ to $E_{i0}$ is
+injective. Since $L$ is injective, $\dim U_i=s_i$. Rank--nullity for the
+quotient map on the two parts, and $\dim E_{i0}=N-1$, give
+\begin{equation}\label{eq:usable}
+ s_i\le\dim A_i+b_i,\qquad b_i\le d,\qquad s_i\le N-1.
+\end{equation}
+
+Draw $i\to j$ when $G_j(u)=1$ for some $u\in A_i$. There are no loops. Opposite witnesses would force both bits one at their sum by translation invariance, although all coordinates with both bits one vanish there. Let $t_i$ be the out-degree. Every nonzero vector of $A_i$ selects a nonzero coordinate supported on the out-neighbors, so projection there is injective. Thus $\dim A_i\le2^{t_i}-1$. Counting each vertex together with any subset of its out-neighbors gives $\sum_i2^{t_i}\le2^q-1$. If a vertex points to all others, its bound $N-1$ in \eqref{eq:usable} leaves no extra gain. We obtain $\sum_i s_i\le2^q-1-q+(q-1)d$.
+
+If all degrees are at most $q-2$, their decreasing rearrangement has prefix sums bounded by those of
+\[
+ (q-2,q-2,q-2,q-4,q-5,\ldots,0),
+\]
+where $q=3$ uses only the first three entries. For the first two prefixes use the maximum degree. For $m\ge3$ use $m(q-m)+\binom m2$. Indeed the $m$ vertices have at most $m(q-m)$ edges to their complement
+and at most one per internal pair. This argument allows missing edges.
+For each $a$, $\sum_i(t_i-a)_+$ is the largest prefix sum after subtracting $a$ per entry, including the empty prefix. The integer identity $2^t=1+t+\sum_{a\ge1}2^{a-1}(t-a)_+$ now gives
+\[
+ \sum_i2^{t_i}\le 2^q-1-2^{q-3}.
+\]
+Even granting $d$ to every row loses at least $d$ in this count, giving the same bound on $\sum s_i$. Subtract from $qg$.
+
+For strict $d<2^{q-3}$ the second case cannot give equality. In the first case each nonempty subset must be counted. Each pair is therefore oriented and each nonempty subset has a
+vertex pointing to every other member. Successively removing such a
+vertex from the remaining set forces degrees $q-1,\ldots,0$. Every individual bound must be tight, giving the displayed costs on subtracting the omission counts $N-1$
+and $2^{k-1-h}-1+d$ from $g$. We also obtain $b_i=d$ for each of the last $q-1$ rows.
+\end{proof}
+
+\subsection{What if a specific hit must be identified?}
+\begin{prop}\label{prop:single}
+For $d=1$ and $q\ge2$, if in addition every class containing any hit must have one
+fixed source that hits throughout that class, the minimum is $C_0-1$.
+\end{prop}
+\begin{proof}
+Assign a guaranteed source to each used nonzero code on the receiver slice. The $g$ singleton hits have distinct codes. There is at most one extra code. If there is none, $L$ is a permutation of the coordinates with one zero coordinate appended, so every $b_i=0$. The subset count above gives $C\ge C_0$.
+
+Otherwise one special source has singleton code $a$ and another code $a'$. The others are ordinary. Draw $i\to j$ when row $i$ ignores an ordinary source with singleton code having bit $j$ one. Its own bit must be zero. Opposite edges are impossible since hitting just the two ordinary witnesses forces both bits one, whereas the output must be one of their singleton codes. Complete the graph to a tournament with neighborhoods $N_i$. For row $i$ allocate a slot $(i,c)$ for every nonempty code support contained in $N_i$. Each ignored ordinary source fills a different such slot within its row.
+
+Let $I$ be the rows ignoring the special source. Then $a|_I=0$. At least $|I|-1$ slots are empty. For $i\in I$ with $\wt(a)\subseteq N_i$ the slot $(i,a)$ is empty. Otherwise choose $j\in\wt(a)\setminus N_i$, so $j\to i$. If $(j,e_i)$ is occupied, hit its ordinary source and the special one. Bit $j$ stays one, excluding $e_i$, and the bits in $I$ agree with $e_i$, excluding $a$. Thus $a'|_I=e_i|_I$, possible for at most one $i$. The first kind of empty slot has first index in $I$, the second
+has first index outside $I$ and distinguishes $i$ by its second index.
+Thus all claimed empty slots are distinct since $a|_I=0$. The subset count plus $|I|$ special omissions minus these empty slots gives at most $2^q-1-q+1$ omissions.
+
+For equality assign low codes $1,\ldots,N-1$ to low sources. Reserve high codes $N$ and $N+N/2$ for the special source, assigning all other high codes to ordinary sources in a priority list. Report the first ordinary hit if present. Otherwise let $t$ be the greatest low hit or zero. With a special hit return $N$ plus the most significant bit of $t$ at its original weight, and without it return $t$. The top bit uses $N-1$ high sources. The bit of weight $N/2$
+ignores the special source and uses at most $N-2$ ordinary high sources
+and $N/2$ low ones. Each smaller weight $2^j$ uses at most $N-1$ high
+and $N-2^j$ low sources. These bounds save one unit relative to the
+nested optimum, including when $q=2$ and there are no smaller weights.
+For the suffix rows include one term per ordinary hit returning a one,
+with earlier ordinary misses. When all ordinary sources miss, use
+greatest-index terms on low sources, requiring a special miss only for
+weights smaller than $N/2$. The top bit is a high OR. Each row thus
+uses at most $g$ conjunctions.
+\end{proof}
+
+\section{Attaining the lower bound with cycles}\label{sec:cycle}
+For $k\ge5$ put $\rho=\lceil\log_2(k+1)\rceil$ and
+\[
+ D(k)=\min\left\{2^{k-\rho-2},\ \left\lfloor\frac{2^k-1}{\binom{k}{2}}\right\rfloor\right\}.
+\]
+The first restriction packs disjoint labels. The second fits the conjunction budget of the matrix tests.
+
+\begin{theorem}[Cyclic construction]\label{th:ring}
+For $q\ge6$ and $1\le d\le D(q-1)$ the bound of Theorem~\ref{th:lower} is attained by simultaneous matrix queries.
+\end{theorem}
+
+The next four subsections prove the theorem. For $k\ge5$,
+$\rho\le k-2$ and $\binom{k}{2}<2^k$, so $1\le D(k)\le2^{k-2}$.
+In particular the whole construction lies in the lower-bound range.
+
+\subsection{The labels and the witnesses}
+Use a first answer of weight $N$ for the presence of any high hit. The remaining bits are numbered $h=0,\ldots,k-1$ with weights $2^h$. A high label $j$ represents the full code $N+j$. Use $\oplus$ for binary XOR. Each cycle takes $4k$ distinct high labels, with a common shift $s$ applied by XOR. Before translation put
+\[
+ C_i^0=2^i-1,\qquad C_i^1=C_i^0\oplus(N-1),\qquad
+ D_i^1=D_i^0\oplus2^i,\quad (D_i^0)_i=0.
+\]
+The letters $D_i^b$ here denote labels, distinct from the dependency sets $D_i$. We establish the packing in Section~\ref{sec:packing}. Use local source variables $x_i$ for $0\le i<k$, $a_1,\ldots,a_{k-1}$ and $z_{i,b}$ for $0\le i<k$, $b\in\F$. The $z_{i,b}$ in this construction are sources, independent of the receiver string. Set $a_0=a_k=0$. The following table specifies what each label must certify.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Shifted label & Expression guaranteed to equal one\\
+\midrule
+$s\oplus C_i^0$ & $x_i\oplus a_i$\\
+$s\oplus C_i^1$ & $x_i\oplus a_{i+1}$\\
+$s\oplus D_i^b$ & $x_i\oplus z_{i,b}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are $4k-1$ sources. Starting with $a_0$ the first two families recover $x_i,a_{i+1}$ successively. The last then recovers every $z_{i,b}$. The rank is $4k-1$, with the XOR of all the $C$ expressions as the unique nonzero relation.
+
+\subsection{A rule acting on a default word}
+Given an arbitrary $k$-bit default $B$, an empty cycle returns $B$. Otherwise it returns a witnessed label. For each $h$, its output bit will use only $B_h$ from the default and omit $x_h$ entirely. Composition of these rules is substitution of Boolean functions before the queries are issued.
+
+\paragraph{Some $a$ hits.}
+Let $i+1$ and $j$ be the smallest and largest hit indices among the $a$'s. Then $i<j$, $a_i=a_{j+1}=0$, $a_{i+1}=a_j=1$. If $x_i=x_j$, choose $C_i^{1-x_i}$, and otherwise choose $C_j^{x_j}$. The corresponding expressions in the table equal one by the endpoint values. Apply $s$ to the selected word. Before the shift, its bit $h$ is
+\begin{equation}\label{eq:rule}
+ \begin{cases}
+ x_i,& h<i,\\
+ 1-x_j,&i\le h<j,\\
+ 1-x_i,& h\ge j .
+ \end{cases}
+\end{equation}
+This follows by substituting $(C_i^b)_h=b\oplus{\bf1}_{h<i}$. In particular bit $i$ uses $x_j$ and bit $j$ uses $x_i$.
+
+\paragraph{All $a$ miss, some $z_{i,b}$ hits.}
+Take the lexicographically first hit $(i,b)$. Choose $D_i^b$ if $x_i=0$ and $C_i^b$ if $x_i=1$, then apply $s$. The first choice uses a hit $z_{i,b}$, the second a zero adjacent $a$. Both labels have bit $i$ equal to $b$ before shifting.
+
+\paragraph{All $a$ and $z_{i,b}$ miss.}
+Starting from $B$, process $i=k-1,\ldots,0$. For each hit $x_i$ replace every bit except $i$ by the corresponding bit of $s\oplus D_i^0$. This returns one of the shifted $D_i^0,D_i^1$, either of which is valid at that update. For a fixed row $h$ only the least hit $i\ne h$ matters, with fallback $B_h$. Thus $x_h$ is always omitted.
+
+\subsection{Composition and matrix size}
+Use $d$ disjoint cycles. Give each of the other $N-4kd$ high labels one ordinary source. The high group then has $N-d$ sources. Give the low group $N-1$ sources numbered from 1 through $N-1$. The first answer is the high OR. Let $t$ denote the greatest low hit index, or zero. Start the default with $B_h$ equal to bit $k-1-h$ of $t$. Apply the cycles from last to first, then override their result by the first ordinary high hit in a fixed order, if any. If any high source hits, the highest-priority nonempty part supplies
+the witness. Its label is disjoint from every other part's labels. Without high hits the bit reversal recovers $t$ exactly, certifying
+the low source $t$ when $t>0$. Only the all-zero input gives code zero.
+
+Each row $h$ after the first ignores $x_h$ in every cycle and all low indices below $2^{k-1-h}$. These omissions give the costs of Theorem~\ref{th:lower} as upper bounds, summing to its lower bound. We still have to count terms to realize these Boolean functions as matrix tests.
+
+In each row, conditions in a lower-priority part include the earlier miss conditions. To bypass a cycle require all its $a,z$ and all $x_i$ for $i\ne h$ to miss, leaving $x_h$ free. Even if only $x_h$ hits, the rule preserves $B_h$. Consequently this
+bypass condition gives a single conjunction to prefix to later terms,
+with no expansion of the default into alternative cases. An ordinary source contributes one term when its label bit is one. Each pair $i<j$ contributes one term for the $a$ case, specifying the endpoints, misses outside them and one literal from \eqref{eq:rule}. In the $z$ case fix the first hit, and when its two possible label bits differ add the appropriate $x_i$ literal. For the $x$ case include a term only if the covering bit is one.
+
+Each low index whose reversed bit $h$ is one contributes a single
+greatest-hit term, subject to the bypass conditions. All conjunctions
+may use different literals within the same row.
+
+For one cycle let $r_h$ count $i\ne h$ with shifted $D_i^0$ bit $h$ equal to one. The cycle occupies $k+2r_h+1$ labels with bit one: $k$ from the complementary $C$ pairs and $2r_h+1$ from the $D$ pairs. The $z$ case needs $k+r_h$ terms, since for $i\ne h$ exactly one $C_i^b$ has bit one, with a second possible term when both $D_i^b$ have that bit one. For $i=h$ just one term suffices. The $x$ case needs $r_h$ terms. Thus ordinary sources and the $z,x$ cases together give $N/2-d$ terms. There are $N/2$ low terms, so the total for a suffix row is
+\[
+ N+d\left(\binom{k}{2}-1\right)\le 2N-1-d=g .
+\]
+The first row needs only $N-d$ terms. The realization follows from Appendix~\ref{app:model}.
+
+\subsection{Packing the labels}\label{sec:packing}
+For $k=5$, $D(k)=1$. Take $s=0$ and use the following distinct integers.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$i$&$C_i^0$&$C_i^1$&$D_i^0$&$D_i^1$\\
+\midrule
+0&0&31&4&5\\
+1&1&30&8&10\\
+2&3&28&2&6\\
+3&7&24&17&25\\
+4&15&16&11&27\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example take $a_2=a_3=1$, all other $a$ zero and all ordinary sources absent. If $x_1=x_3=0$ the full code is $32+30=62$. Changing $x_1$ alone to one yields $32+7=39$. The bit $h=1$ stays one while the witness changes from $x_1\oplus a_2$ to $x_3\oplus a_3$.
+
+For $k\ge6$ construct a linear map $\phi:\F^k\to\F^{\rho+2}$. Interpret its low $\rho$ bits as an address and put $v=2^\rho$, $w=2^{\rho+1}$. Use addresses $0,\ldots,k-1$ unless $k$ is a power of two, in which case use $0,\ldots,k-3,k,k+1$. Order them as $u_0,\ldots,u_{k-1}$ with zero first, one last, and the rest increasing. Put
+\[
+ p_i=u_i\oplus w{\bf1}_{u_i=3}\ (i<k),\qquad p_k=v,\qquad
+ \phi(e_i)=p_i\oplus p_{i+1}.
+\]
+All $p_i$ lie in the image since $p_0=0$. Addresses $1,2,3$ together give $w$. The address set contains all powers of two below $2^\rho$.
+For $k$ a power of two, the modified list includes $k$ itself and
+omits only two nonpowers below $k$. Thus all address basis vectors
+and $v$ occur, proving surjectivity. The $C$ images are $p_i,p_i\oplus v$ by telescoping.
+
+For each $D$ pair prescribe the unordered images
+\[
+ \left\{p_i\oplus w\oplus(i\bmod2)v,\quad p_{i+1}\oplus w\oplus(i\bmod2)v\right\}.
+\]
+The $w$ bit is opposite to that of the $C$ images at the same address. Adjacent pairs differ in $v$ at the common address. If $k$ is odd the last pair also differs from the first at address zero because $p_k=v$. For even $k$ replace the last pair by
+$\{b\oplus w,(b+1)\oplus w\oplus v\}$, where $b=k-2$ if $k$ is a power of two and $b=k$ otherwise. Both addresses are unused. For even $k$ not a power of two,
+$k\le 2^\rho-2$, so $k+1$ fits. In either case $b$ is even and the
+difference is $1\oplus v=\phi(e_{k-1})$.
+
+Each pair of images differs by $\phi(e_i)$. Lift one image to a word and add $e_i$ for the other, naming the word with bit $i$ zero $D_i^0$. All $4k$ original images are distinct. Translate the entire list by any $d$ distinct elements of $\ker\phi$, of size $2^{k-\rho-2}$. A collision would imply the same original image, hence the same word and then the same translation. This completes the proof of Theorem~\ref{th:ring}. \hfill$\square$
+
+\section{Finite certificates and the remaining gap}\label{sec:finite}
+\begin{theorem}[One missing source]\label{th:one}
+For $K=2$, $q\ge2$ and $g=2^q-2$, the minimum dependence cost is $(q-1)g$.
+\end{theorem}
+\begin{proof}
+For $q\ge6$ combine Theorems~\ref{th:lower} and~\ref{th:ring}. For $3\le q\le5$ the lower bound applies, and for $q=2$ each source must be read at least once. The upper bounds for these four small orders use the finite certificates listed below. The certificate data form part of this computer-assisted proof.
+\begin{center}
+\begin{tabular}{@{}rcllr@{}}
+\toprule
+$q$ & $g$ & Terms in the query matrices & Dependencies & Cost\\
+\midrule
+2&2&1, 1&1, 1&2\\
+3&6&3, 4, 4&3, 4, 5&12\\
+4&14&7, 9, 11, 14&7, 10, 12, 13&42\\
+5&30&15, 18, 21, 27, 27&15, 22, 26, 28, 29&120\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four files \texttt{q2.json} through \texttt{q5.json} are under \texttt{verification/B4\_16/B4\_15/}. Each group has $N-1$ sources. High sources consist of a core $H$ of size $1,3,6,9$ respectively, and ordinary sources. A zero entry in \texttt{hit\_masks} assigns an ordinary source to that high label. A nonzero mask specifies the one or two core coordinates of the witness. The first question is the high OR. Use the least ordinary hit label if present. In its absence, for a low-input mask $L_{\rm low}$ with source $t$ at position $t-1$, a term $[a,b,c,e]$ is true exactly when
+\[
+ H\mathbin{\&}a=a,\quad H\mathbin{\&}b=0,\quad
+ L_{\rm low}\mathbin{\&}c=c,\quad L_{\rm low}\mathbin{\&}e=0,
+\]
+where $\&$ is bitwise AND. Decode the OR of each row's terms by XOR with its \texttt{flip} bit. To form the raw disjunction for suffix bit $h$, prefix all these terms
+by the condition that every ordinary source misses. Include the
+first-ordinary-hit term for label $j$ exactly when bit $h$ of $j$
+differs from the flip bit. A fixed flip can be undone during decoding,
+with no effect on dependencies or transcript classes.
+
+The verifier fixes every core assignment, the first ordinary hit or none, and the largest low hit or none. This partitions the input cube into disjoint subcubes. In each, each row must have a forced true term or all terms must be impossible. These are sufficient conditions for constancy on the entire cell.
+The decoded answer is checked against the forced ordinary label, the core mask with exactly one selected hit, or the reversed low index, as applicable. For $q=5$ this checks $2^9\cdot7\cdot16=57\,344$ cells of total volume $2^{30}$. The script reconstructs terms from the matrix generators and tests the omitted variables. Reduced binary decision diagrams give the actual dependencies. A reduced node with unequal children represents two different cofactors,
+so its variable is essential. An absent variable cannot affect the
+function. A separate bit-parallel truth-table check verifies the
+five-question counts. The table gives equality in each order.
+\end{proof}
+
+\paragraph{Beyond one missing source.}
+The values of $D(k)$ for $k=5,\ldots,12$ are $1,2,4,4,8,16,32,62$. For each fixed deficit the construction applies for all sufficiently large $q$. Its range has not been shown maximal. For $q=6,d=1$ the six costs are $31,46,54,58,60,61$, totaling 310. For $q=6,d=2$ the lower bound gives 299. The following separate construction gives
+\[
+ \boxed{299\le C_{\min}(q=6,g=61,K=2)\le300.}
+\]
+
+\paragraph{Mixed construction.}
+Use 31 low sources and 30 high ones: two ordinary, 19 in one cycle and nine from the five-question core. The cycle coordinates are permuted in the order $(0,2,1,3,4)$ with shift 7. Its shifted $C_i^0$ labels are $7,6,2,0,8$ with their five-bit complements. Write $\tau=(0,2,1,3,4)$ for the list of physical bit indices
+in logical order. Let $u=(20,18,28,19,1)$ in the same order.
+The actual shifted $D_i^b$ label is
+\[
+ u_i\oplus\big((b\oplus s_{\tau_i})\,2^{\tau_i}\big),\qquad s=7,
+\]
+where $s_h$ is bit $h$ of $s$. In particular, the first pair in order
+$b=0,1$ is $(21,20)$, since the shift reverses this bit. The core uses $3,4,5,9,11,12,13,14,15,16$, replacing its old label zero by 16. Assign the two unused labels $10,26$ to the ordinary sources.
+
+Supply the old low index $\lfloor t/2\rfloor$ by OR-ing low sources $2u,2u+1$ for $1\le u\le15$. Use the four old output bits and append the parity of $t$ if the core is empty. Otherwise the appended bit indicates old label zero. Pass this default through the cycle and then the ordinary priority rule. For an empty high group, reversing the four bits of
+$\lfloor t/2\rfloor$ and appending the parity in position four produces
+the five-bit reversal of $t$. For a nonempty core the replacement of
+label zero by 16 preserves its witness. The complete matrix terms in
+\texttt{mixed.py} use flips $(0,1,1,1,1,0)$ and have counts
+$30,35,42,54,55,48$. The code checks the raw matrices and the decoded
+witnesses. In particular the decision diagram verifies zero and every
+nonzero code over total volume $2^{61}$, with dependencies
+$30,44,52,56,58,60$. Equality at 299 would require last cost 59 by
+Theorem~\ref{th:lower}. Whether it can be attained remains unresolved.
+
+\subsection{Independent verification}
+Run \texttt{python -B run\_checks.py} at the repository root.
+Under \texttt{verification/B4\_16/}, the scripts \texttt{ring.py}
+and \texttt{mixed.py} supply the six-query constructions.
+The files \texttt{q6-d1.json} and \texttt{q6-d2.json} record the corresponding
+matrix terms and witnesses. The verifier \texttt{verification/independent.py}
+reads the finite data without importing the decision diagram or construction
+code. It restricts disjunctions by successive source assignments until every
+row is constant. At a terminal subcube the nonzero code's witness mask must
+be fully assigned with exactly one hit, or the zero code must force all
+sources to miss. These disjoint subcubes number 641, 268 and 1813 for
+$g=30,62,61$, respectively. Their volumes sum to $2^g$ in each case.
+
+To test essentiality of a source, the independent verifier considers each
+term containing that source. It fixes all literals of the term to be true
+except the literal on that source, which is set false. It searches for
+an extension falsifying the entire row. Such an extension changes the row
+when the source flips. Conversely any flip from true to false destroys
+a previously true term and is detected this way.
+
+\section{Conclusion}
+A missing source can save more than one dependency relative to nested
+queries. At budget two the saving for one missing source is exactly $q-1$,
+whereas requiring a named hit limits the saving to one. For larger deficits
+the quotient bound and cyclic construction agree in the stated range.
+The finite checks certify the exceptional small orders and the 61-source
+upper bound. The general argument for arbitrarily many queries uses the
+label packing and term count in Section~\ref{sec:cycle}. Determining the
+largest range of exactness remains open.
+
+\appendix
+\section{Common completion and matrix queries}\label{app:model}
+Here is a concrete realization of the criterion in Section~\ref{sec:model}. Positions $V$ are the $g$ sources and $2g$ receivers. A candidate chooses bits $\sigma_i$, with $\sigma_i=1-x_i$ at a source and $\sigma_j=z_j$ at a receiver. Each receiver $j$ has a mark $e_j$ writable by any source. Each source has a separate incoming mark from each receiver. Write $P_e$ for the writers of mark $e$. Let $W_i$ contain all incoming marks of $i$ and a private point $u_i$. With distinct identifiers $f_{ib}$ put
+\[
+ U=\bigcup_i W_i,\quad F=\{f_{ib}:i\in V,\ b\in\F\},\qquad
+ a_{ib}=W_i\cup\{f_{ib}\}\cup\{e:i\in P_e,\ b=0\}.
+\]
+The left sets are unions of these blocks and $R_i=(U\setminus W_i)\cup F\cup\{t_i\}$, with separate tags $t_i$. Right generators are pairs $\{i,i'\}$ of target and partner, singleton guard columns $z_{ib}$, and one additional generator
+$A_\sigma=V\cup\{z_{i,\sigma_i}:i\in V\}$, identifying $V$ with the targets. A rectangle adds a left set to every column of a right generator. Feasibility for a candidate means exact union of allowable rectangles.
+
+The formal goal at target $i$ is $R_i\cup U$, at $i'$ it is $R_i$, and at guard $z_{ib}$ it is the union of all numbered blocks except $a_{i,1-b}$. The base generators alone fill the guards, partners and $R_i$ on each target. This is the maximal base part, by the partner constraint. It may be added to every intermediate state. In a completion step the candidates can use different left supports on $A_\sigma$ but the visible result must coincide, and the number of distinct supports in that step is at most $K$. The guards exclude tags and, by the identifiers, exactly the unapproved blocks. Thus each candidate selects a union of $a_{i,\sigma_i}$ and adds it to all targets. Branches joined by union can be replayed successively, retaining the first result during the second replay.
+
+For a common completed set $I$, the mark at an unfinished position
+with writer set $P_e$ appears precisely when some
+$i\in I\cap P_e$ has $\sigma_i=0$. This is the only way it can enter
+that target before its owner is completed.
+The private points make the set of completed positions common to all candidates. New positions in any step cost at least the number of different patterns on them, by the identifiers, and selecting just these positions attains this cost whenever the resulting state is common.
+
+\paragraph{Necessity.}
+Exclude the first three leaf conditions. Before the first step completing any possibly hit source, no variable receiver can be finished: its separate mark at each unfinished source would reveal its value. At that step, if a receiver remains unfinished, its shared mark must now be present for every candidate, since it is present for at least one. The newly completed possibly hit sources give a witness, since no
+earlier completed source could have written the mark and their patterns
+number at most $K$ by the step budget. If all receivers are finished, a variable receiver forces all sources to be finished as well. Every variable position was then added in this step, costing $|H|>K$.
+
+\paragraph{Sufficiency.}
+For a fixed receiver string do receivers first, then sources singly. For at most $K$ candidates take all positions at once. With no hits complete the sources first. Given a witness, first complete it to turn on all shared marks, then finish the other sources and finally the receivers one at a time. Single positions cost at most two.
+
+\paragraph{A query is a separate feasibility test.}
+Fix receiver $j$. Set all targets to $R_j\cup\{e_j\}$ and partners to $R_j$. Use a list of at most $g$ consistent conjunctions, with arbitrary
+positive and negative literals. Assign at most one conjunction to each of the $g$ source blocks $a_{i0}$, disabling unused blocks. Guard $z_{\ell b}$ is the union of assigned blocks whose conditions are compatible with $\sigma_\ell=b$. Its singleton generator fills it. The base pairs cannot supply $e_j$. A block fits all selected guards exactly when its conjunction holds, by its private identifier. It then supplies the mark without exceeding any target. Conversely a union cannot fit unless each of its constituent blocks
+fits. The guards exclude every unassigned block by its identifier and
+every $R_i$ by its tag. This realizes the disjunction. No part of the query matrix is carried into the formal completion.
+\section*{Authorship and assistance}
+OpenAI's ChatGPT and Codex provided substantial assistance with
+mathematical development, proof checking, programming and writing,
+including the independent verification code and revision of the exposition.
+The scope of the computational checks is stated in
+Section~\ref{sec:finite}. These checks do not constitute peer review.
+
+\begin{thebibliography}{9}
+\bibitem{gv} D. Gerbner and M. Vizer.
+Rounds in a combinatorial search problem.
+\emph{Discrete Applied Mathematics} \textbf{276} (2020), 60--68.
+\href{https://doi.org/10.1016/j.dam.2019.11.016}{doi:10.1016/j.dam.2019.11.016}.
+\bibitem{ack} S. Assadi, D. Chakrabarty and S. Khanna.
+Graph connectivity and single element recovery via linear and OR queries.
+In \emph{29th Annual European Symposium on Algorithms}, LIPIcs 204 (2021), 7:1--7:19.
+\href{https://doi.org/10.4230/LIPIcs.ESA.2021.7}{doi:10.4230/LIPIcs.ESA.2021.7}.
+\end{thebibliography}
+\end{document}
